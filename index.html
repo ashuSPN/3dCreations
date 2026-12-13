@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Viewer and Creator Support Center — Official Help &amp; Support</title>
+    <meta name="description" content="Official support center, FAQs, 3D format guides (OBJ, FBX, GLB, DAE), and privacy policy for 3D Viewer and Creator (com.ashuObject.viewer) by Ashu Joshi on Google Play.">
+    <style>
+        /* ==================== THEME TOKENS & VARIABLES ==================== */
+        :root {
+            --bg-primary: #0b0f19;
+            --bg-secondary: #111827;
+            --bg-card: rgba(19, 26, 42, 0.86);
+            --bg-card-solid: #131a2a;
+            --bg-input: #0e1422;
+            --bg-pill: rgba(6, 182, 212, 0.12);
+            --border-subtle: rgba(148, 163, 184, 0.15);
+            --border-accent: rgba(6, 182, 212, 0.45);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-cyan: #06b6d4;
+            --accent-indigo: #6366f1;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            --gradient-brand: linear-gradient(135deg, #06b6d4 0%, #6366f1 100%);
+            --gradient-glow: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.16) 0%, rgba(99, 102, 241, 0.08) 45%, transparent 75%);
+            --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+            --header-bg: rgba(11, 15, 25, 0.85);
+        }
+
+        html.light {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #f1f5f9;
+            --bg-card: rgba(255, 255, 255, 0.94);
+            --bg-card-solid: #ffffff;
+            --bg-input: #ffffff;
+            --bg-pill: rgba(6, 182, 212, 0.1);
+            --border-subtle: rgba(15, 23, 42, 0.1);
+            --border-accent: rgba(6, 182, 212, 0.5);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --gradient-glow: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.14) 0%, rgba(99, 102, 241, 0.07) 45%, transparent 75%);
+            --shadow-card: 0 10px 25px -8px rgba(15, 23, 42, 0.08);
+            --header-bg: rgba(248, 250, 252, 0.88);
+        }
+
+        /* ==================== BASE & RESET ==================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        .gradient-text {
+            background: var(--gradient-brand);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1.15rem;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        /* ==================== HEADER & NAVIGATION ==================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--header-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 4.5rem;
+            gap: 1rem;
+        }
+
+        .brand-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 0;
+        }
+
+        .brand-logo {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.75rem;
+            background: var(--gradient-brand);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 14px rgba(6, 182, 212, 0.35);
+        }
+
+        .brand-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-subtitle {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .desktop-nav {
+            display: none;
+            align-items: center;
+            gap: 1.5rem;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .desktop-nav a:hover, .desktop-nav button:hover {
+            color: var(--accent-cyan);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .play-badge-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: 0.75rem;
+            background: var(--bg-card-solid);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .play-badge-btn:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-1px);
+        }
+
+        .theme-toggle {
+            width: 2.4rem;
+            height: 2.4rem;
+            border-radius: 0.75rem;
+            background: var(--bg-card-solid);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .mobile-menu-btn {
+            width: 2.4rem;
+            height: 2.4rem;
+            border-radius: 0.75rem;
+            background: var(--bg-card-solid);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+        }
+
+        .mobile-drawer {
+            display: none;
+            padding: 0.75rem 1.25rem 1.25rem;
+            border-top: 1px solid var(--border-subtle);
+            background: var(--bg-card-solid);
+        }
+
+        .mobile-drawer.open {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .mobile-drawer a, .mobile-drawer button {
+            text-align: left;
+            padding: 0.7rem 0.85rem;
+            border-radius: 0.65rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .mobile-drawer a:hover, .mobile-drawer button:hover {
+            background: var(--bg-pill);
+            color: var(--accent-cyan);
+        }
+
+        @media (min-width: 860px) {
+            .desktop-nav { display: flex; }
+            .mobile-menu-btn { display: none; }
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero-section {
+            position: relative;
+            background-image: var(--gradient-glow);
+            padding: 3.5rem 0 2.75rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .hero-grid-bg {
+            position: absolute;
+            inset: 0;
+            background-size: 36px 36px;
+            background-image:
+                linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+            pointer-events: none;
+            mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 780px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-emblem {
+            width: 4.5rem;
+            height: 4.5rem;
+            margin: 0 auto 1.25rem;
+            border-radius: 1.25rem;
+            background: linear-gradient(145deg, rgba(6, 182, 212, 0.16), rgba(99, 102, 241, 0.18));
+            border: 1px solid var(--border-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 35px rgba(6, 182, 212, 0.22);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            background: var(--bg-pill);
+            border: 1px solid var(--border-accent);
+            color: var(--accent-cyan);
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 1.15rem;
+        }
+
+        .status-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 50%;
+            background: var(--accent-emerald);
+            box-shadow: 0 0 8px var(--accent-emerald);
+        }
+
+        .hero-title {
+            font-size: clamp(1.9rem, 4.5vw, 3rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(0.96rem, 2vw, 1.12rem);
+            color: var(--text-secondary);
+            max-width: 660px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-subtitle strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Search Bar */
+        .search-wrapper {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto 1.75rem;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.15rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 3rem 1rem 3rem;
+            border-radius: 1rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.96rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+        }
+
+        .clear-search-btn {
+            position: absolute;
+            right: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 2rem;
+            height: 2rem;
+            border-radius: 0.5rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+        }
+
+        .clear-search-btn.visible {
+            display: flex;
+        }
+
+        .clear-search-btn:hover {
+            color: var(--text-primary);
+            background: var(--border-subtle);
+        }
+
+        /* Quick-Jump Topic Filter Pills */
+        .topic-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+        }
+
+        .topic-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.55rem 1rem;
+            border-radius: 0.85rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .topic-pill:hover {
+            border-color: var(--accent-cyan);
+            color: var(--text-primary);
+            transform: translateY(-1px);
+        }
+
+        .topic-pill.active {
+            background: var(--gradient-brand);
+            border-color: transparent;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(6, 182, 212, 0.35);
+        }
+
+        /* ==================== SECTIONS GENERAL ==================== */
+        main {
+            flex: 1;
+            padding: 3rem 0 4.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .section-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+        }
+
+        .section-desc {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            margin-top: 0.2rem;
+        }
+
+        /* ==================== SUPPORTED FORMATS & GESTURES STRIP ==================== */
+        .formats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .format-card {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .format-card:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-2px);
+        }
+
+        .format-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .format-ext {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 1.05rem;
+            font-weight: 800;
+            padding: 0.25rem 0.65rem;
+            border-radius: 0.55rem;
+            background: var(--bg-pill);
+            color: var(--accent-cyan);
+            border: 1px solid var(--border-accent);
+        }
+
+        .format-tag {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            background: rgba(99, 102, 241, 0.14);
+            color: #a5b4fc;
+        }
+
+        html.light .format-tag {
+            color: #4f46e5;
+        }
+
+        .format-tag.create {
+            background: rgba(16, 185, 129, 0.14);
+            color: #34d399;
+        }
+
+        html.light .format-tag.create {
+            color: #059669;
+        }
+
+        .format-name {
+            font-weight: 700;
+            font-size: 0.96rem;
+        }
+
+        .format-detail {
+            font-size: 0.83rem;
+            color: var(--text-secondary);
+        }
+
+        .gestures-bar {
+            padding: 1rem 1.35rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            background: linear-gradient(90deg, rgba(6, 182, 212, 0.08), rgba(99, 102, 241, 0.08));
+        }
+
+        .gestures-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-cyan);
+        }
+
+        .gesture-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+        }
+
+        .gesture-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+        }
+
+        .gesture-item strong {
+            color: var(--text-primary);
+        }
+
+        /* ==================== INTERACTIVE FAQ ACCORDION ==================== */
+        .faq-counter {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.3rem 0.8rem;
+            border-radius: 999px;
+            background: var(--bg-card-solid);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .faq-item {
+            overflow: hidden;
+        }
+
+        .faq-item.hidden {
+            display: none;
+        }
+
+        .faq-trigger {
+            width: 100%;
+            padding: 1.15rem 1.35rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            text-align: left;
+            transition: background-color 0.15s;
+        }
+
+        .faq-trigger:hover {
+            background: rgba(148, 163, 184, 0.05);
+        }
+
+        .faq-q-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .faq-cat-badge {
+            display: inline-block;
+            width: fit-content;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--accent-cyan);
+        }
+
+        .faq-question {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .faq-chevron {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            transition: transform 0.25s ease, color 0.2s;
+        }
+
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+            color: var(--accent-cyan);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 1.35rem 1.35rem;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 1rem;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        .faq-answer p + p, .faq-answer ul, .faq-answer ol {
+            margin-top: 0.65rem;
+        }
+
+        .faq-answer ul, .faq-answer ol {
+            padding-left: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .faq-answer code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.84em;
+            padding: 0.12rem 0.4rem;
+            border-radius: 0.35rem;
+            background: var(--bg-pill);
+            color: var(--accent-cyan);
+        }
+
+        .faq-empty {
+            display: none;
+            text-align: center;
+            padding: 3rem 1.5rem;
+        }
+
+        .faq-empty.visible {
+            display: block;
+        }
+
+        /* ==================== CONTACT & BUG REPORT SECTION ==================== */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr;
+            overflow: hidden;
+        }
+
+        @media (min-width: 860px) {
+            .contact-wrapper {
+                grid-template-columns: 2fr 3fr;
+            }
+        }
+
+        .contact-sidebar {
+            background: linear-gradient(160deg, #0f172a 0%, #1e1b4b 100%);
+            color: #f8fafc;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 2rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        @media (min-width: 860px) {
+            .contact-sidebar {
+                border-bottom: none;
+                border-right: 1px solid var(--border-subtle);
+            }
+        }
+
+        .dev-badge {
+            display: inline-block;
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(6, 182, 212, 0.18);
+            color: #67e8f9;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.85rem;
+        }
+
+        .email-box {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 0.9rem;
+            padding: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .email-box-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        .email-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .email-address {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #34d399;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.45rem 0.75rem;
+            border-radius: 0.6rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            flex-shrink: 0;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .tips-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.18);
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.55rem;
+        }
+
+        .contact-form-area {
+            padding: 2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.1rem;
+        }
+
+        @media (min-width: 600px) {
+            .form-row-2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.72rem 0.95rem;
+            border-radius: 0.75rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.9rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18);
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.45rem;
+            border-radius: 0.85rem;
+            background: var(--gradient-brand);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 6px 18px rgba(6, 182, 212, 0.3);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 22px rgba(6, 182, 212, 0.42);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.78rem 1.2rem;
+            border-radius: 0.85rem;
+            background: var(--bg-card-solid);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: border-color 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-cyan);
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 1.5rem 0.5rem;
+        }
+
+        .form-success.visible {
+            display: block;
+        }
+
+        .success-icon {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        /* ==================== COMPLIANCE CARDS ==================== */
+        .compliance-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 720px) {
+            .compliance-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .compliance-card {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.25rem;
+        }
+
+        .compliance-head {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .compliance-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.75rem;
+            background: var(--bg-pill);
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .compliance-footer {
+            padding-top: 0.9rem;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.82rem;
+        }
+
+        .link-accent {
+            color: var(--accent-cyan);
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .link-accent:hover {
+            text-decoration: underline;
+        }
+
+        /* ==================== FOOTER ==================== */
+        .site-footer {
+            background: var(--bg-card-solid);
+            border-top: 1px solid var(--border-subtle);
+            padding: 2.5rem 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 820px) {
+            .footer-inner {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .footer-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .pkg-badge {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 0.45rem;
+            background: var(--bg-pill);
+            color: var(--accent-cyan);
+            border: 1px solid var(--border-accent);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.15rem;
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-links a:hover, .footer-links button:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* ==================== COMPLIANCE MODAL ==================== */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(3, 7, 18, 0.78);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-dialog {
+            width: 100%;
+            max-width: 680px;
+            background: var(--bg-card-solid);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1.25rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            max-height: 88vh;
+        }
+
+        .modal-header {
+            padding: 1rem 1.35rem;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .modal-tabs {
+            display: flex;
+            gap: 0.45rem;
+        }
+
+        .modal-tab {
+            padding: 0.45rem 0.85rem;
+            border-radius: 0.6rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            transition: all 0.15s;
+        }
+
+        .modal-tab.active {
+            background: var(--gradient-brand);
+            color: #ffffff;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .modal-body h3 {
+            color: var(--text-primary);
+            font-size: 1.25rem;
+        }
+
+        .modal-body h4 {
+            color: var(--text-primary);
+            font-size: 0.98rem;
+            margin-top: 0.35rem;
+        }
+
+        .modal-body ul {
+            padding-left: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .modal-footer {
+            padding: 0.9rem 1.35rem;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 1. HEADER & NAVIGATION ==================== -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#" class="brand-link" aria-label="3D Viewer and Creator Home">
+                <div class="brand-logo">
+                    <!-- Isometric 3D Cube SVG Logo Mark -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+                        <polyline points="3 7 12 12 21 7"></polyline>
+                        <line x1="12" y1="22" x2="12" y2="12"></line>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title">3D Viewer and Creator</div>
+                    <div class="brand-subtitle">Official Support</div>
+                </div>
+            </a>
+
+            <nav class="desktop-nav" aria-label="Primary Navigation">
+                <a href="#formats">Features &amp; Formats</a>
+                <a href="#faq">Help &amp; FAQs</a>
+                <a href="#contact">Contact Support</a>
+                <button type="button" onclick="openComplianceModal('privacy')">Compliance</button>
+            </nav>
+
+            <div class="header-actions">
+                <a href="https://play.google.com/store/apps/details?id=com.ashuObject.viewer" target="_blank" rel="noopener noreferrer" class="play-badge-btn" title="View on Google Play">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#10b981">
+                        <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 010 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/>
+                    </svg>
+                    <span>Google Play</span>
+                </a>
+
+                <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle Light/Dark Theme" title="Switch Theme">
+                    <!-- Sun icon (shown in dark mode) -->
+                    <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <!-- Moon icon (shown in light mode) -->
+                    <svg id="icon-moon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open Navigation Menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="mobile-drawer">
+            <a href="#formats" onclick="closeMobileMenu()">Features &amp; Formats</a>
+            <a href="#faq" onclick="closeMobileMenu()">Help &amp; FAQs</a>
+            <a href="#contact" onclick="closeMobileMenu()">Contact Support</a>
+            <button type="button" onclick="closeMobileMenu(); openComplianceModal('privacy')">Privacy Policy &amp; Data Safety</button>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="hero-section">
+        <div class="hero-grid-bg"></div>
+        <div class="container hero-content">
+            <div class="hero-emblem" aria-hidden="true">
+                <!-- Detailed Geometric Isometric 3D Cube Mark -->
+                <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                    <defs>
+                        <linearGradient id="cubeGrad" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#06b6d4"/>
+                            <stop offset="100%" stop-color="#6366f1"/>
+                        </linearGradient>
+                    </defs>
+                    <polygon points="24 4 42 14.5 42 33.5 24 44 6 33.5 6 14.5 24 4" stroke="url(#cubeGrad)" stroke-width="2.5" fill="rgba(6,182,212,0.08)"/>
+                    <polyline points="6 14.5 24 25 42 14.5" stroke="#06b6d4" stroke-width="2.2"/>
+                    <line x1="24" y1="44" x2="24" y2="25" stroke="#818cf8" stroke-width="2.2"/>
+                    <polygon points="24 11 33 16.2 24 21.4 15 16.2 24 11" fill="rgba(6,182,212,0.28)" stroke="#67e8f9" stroke-width="1.2"/>
+                </svg>
+            </div>
+
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                <span>Android 6.0+ (API 23+) • com.ashuObject.viewer</span>
+            </div>
+
+            <h1 class="hero-title">
+                <span class="gradient-text">3D Viewer and Creator</span><br>
+                Support Center
+            </h1>
+
+            <p class="hero-subtitle">
+                Everything you need to inspect static &amp; animated 3D models (<strong>OBJ</strong>, <strong>FBX</strong>, <strong>GLB</strong>, <strong>COLLADA/DAE</strong>) and create custom Wavefront <strong>.obj</strong> meshes directly on your Android device.
+            </p>
+
+            <!-- Real-time FAQ Search Input -->
+            <div class="search-wrapper">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                    type="text"
+                    id="faq-search"
+                    class="search-input"
+                    placeholder="Search FAQs (e.g., FBX animation, export .obj, missing textures, lag)..."
+                    aria-label="Search frequently asked questions"
+                >
+                <button type="button" id="clear-search" class="clear-search-btn" aria-label="Clear search query">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Quick-Jump Topic Filter Pills -->
+            <div class="topic-pills" role="tablist" aria-label="Filter FAQs by topic">
+                <button type="button" class="topic-pill active" data-topic="all" onclick="filterTopic('all')">All Topics</button>
+                <button type="button" class="topic-pill" data-topic="viewing" onclick="filterTopic('viewing')">3D Model Viewing</button>
+                <button type="button" class="topic-pill" data-topic="creating" onclick="filterTopic('creating')">Creating .OBJ Models</button>
+                <button type="button" class="topic-pill" data-topic="storage" onclick="filterTopic('storage')">File Import &amp; Storage</button>
+                <button type="button" class="topic-pill" data-topic="troubleshooting" onclick="filterTopic('troubleshooting')">Troubleshooting &amp; Performance</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="container">
+
+        <!-- 3. SUPPORTED FORMATS & QUICK REFERENCE STRIP -->
+        <section id="formats" aria-labelledby="formats-heading">
+            <div class="section-header">
+                <div>
+                    <h2 id="formats-heading" class="section-title">Supported 3D Formats &amp; Viewport Controls</h2>
+                    <p class="section-desc">Quick technical reference for supported file extensions and touch navigation.</p>
+                </div>
+            </div>
+
+            <div class="formats-grid">
+                <div class="glass-card format-card">
+                    <div class="format-top">
+                        <span class="format-ext">.OBJ</span>
+                        <span class="format-tag create">View &amp; Create/Export</span>
+                    </div>
+                    <div class="format-name">Wavefront Object</div>
+                    <p class="format-detail">Static 3D geometry viewing with <code>.mtl</code> materials, plus built-in mobile mesh creation &amp; <code>.obj</code> export.</p>
+                </div>
+
+                <div class="glass-card format-card">
+                    <div class="format-top">
+                        <span class="format-ext">.FBX</span>
+                        <span class="format-tag">Static &amp; Animated</span>
+                    </div>
+                    <div class="format-name">Autodesk FBX</div>
+                    <p class="format-detail">Supports skeletal rigs, keyframe animations, and standard mesh hierarchies exported from Maya, 3ds Max, or Blender.</p>
+                </div>
+
+                <div class="glass-card format-card">
+                    <div class="format-top">
+                        <span class="format-ext">.GLB</span>
+                        <span class="format-tag">Static &amp; Animated</span>
+                    </div>
+                    <div class="format-name">Binary glTF 2.0</div>
+                    <p class="format-detail">Recommended all-in-one binary container packing geometry, embedded textures, and animations into a single fast-loading file.</p>
+                </div>
+
+                <div class="glass-card format-card">
+                    <div class="format-top">
+                        <span class="format-ext">.DAE</span>
+                        <span class="format-tag">Static &amp; Animated</span>
+                    </div>
+                    <div class="format-name">COLLADA Digital Asset</div>
+                    <p class="format-detail">Open XML-based 3D interchange format supporting static meshes, scene nodes, and timeline animations.</p>
+                </div>
+            </div>
+
+            <div class="glass-card gestures-bar">
+                <span class="gestures-label">Viewport Touch Gestures</span>
+                <div class="gesture-items">
+                    <span class="gesture-item"><strong>1-Finger Drag:</strong> Orbit / Rotate 360°</span>
+                    <span class="gesture-item"><strong>Pinch In / Out:</strong> Smooth Camera Zoom</span>
+                    <span class="gesture-item"><strong>2-Finger Drag:</strong> Pan Viewport</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. INTERACTIVE EXPANDABLE FAQ SECTION -->
+        <section id="faq" aria-labelledby="faq-heading">
+            <div class="section-header">
+                <div>
+                    <h2 id="faq-heading" class="section-title">Frequently Asked Questions</h2>
+                    <p class="section-desc">Click any question below to expand step-by-step instructions.</p>
+                </div>
+                <span id="faq-counter" class="faq-counter">Showing 12 articles</span>
+            </div>
+
+            <div id="faq-list" class="faq-list">
+                <!-- 3D Model Viewing -->
+                <div class="glass-card faq-item" data-category="viewing">
+                    <button type="button" class="faq-trigger" aria-expanded="false">
+                        <div class="faq-q-wrap">
+                            <span class="faq-cat-badge">3D Model Viewing</span>
+                            <span class="faq-question">How do I load OBJ, FBX, GLB, and COLLADA (.dae) files in the app?</span>
+                        </div>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Open <strong>3D Viewer and Creator</strong> and tap the <strong>Open / Import Model</strong> button on the main screen. Use the file browser to navigate to your device's <code>Downloads</code> or 3D assets folder and select any supported <code>.obj</code>, <code>.fbx</code>, <code>.glb</code>, or <code>.dae</code> file. The 3D viewport will automatically center and frame the model upon loading.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item" data-category="viewing">
+                    <button type="button" class="faq-trigger" aria-expanded="false">
+                        <div class="faq-q-wrap">
+                            <span class="faq-cat-badge">3D Model Viewing</span>
+                            <span class="faq-question">How do I play, pause, or inspect animations in FBX, GLB, and DAE models?</span>
+                        </div>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>When you open an animated <code>.fbx</code>, <code>.glb</code>, or <code>.dae</code> file containing embedded animation tracks, playback controls automatically appear in the viewport overlay. Use the <strong>Play / Pause</strong> toggle to start or freeze skeletal and keyframe animations at any frame so you can inspect the mesh geometry from every angle.</p>
+                        <p><em>Note: Wavefront <code>.obj</code> files store static geometry only and do not support keyframe animations by specification.</em></p>
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item" data-category="viewing">
+                    <button type="button" class="faq-trigger" aria-expanded="false">
+                        <div class="faq-q-wrap">
+                            <span class="faq-cat-badge">3D Model Viewing</span>
+                            <span class="faq-question">What touch gestures are used to rotate, zoom, and pan the 3D camera?</span>
+                        </div>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <ul>
+                            <li><strong>Orbit / Rotate:</strong> Touch and drag with <strong>one finger</strong> anywhere on the canvas to orbit around the model's pivot point.</li>
+                            <li><strong>Zoom In / Out:</strong> Use a standard <strong>two-finger pinch</strong> gesture to move the camera closer to fine details or pull back for a full overview.</li>
+                            <li><strong>Pan Camera:</strong> Place <strong>two fingers</strong> on the screen and drag simultaneously to shift the camera horizontally or vertically.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Creating .OBJ Models -->
+                <div class="glass-card faq-item" data-category="creating">
+                    <button type="button" class="faq-trigger" aria-expanded="false">
+                        <div class="faq-q-wrap">
+                            <span class="faq-cat-badge">Creating .OBJ Models</span>
+                            <span class="faq-question">How do I create and build Wavefront .obj 3D models on Android?</span>
+                        </div>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Switch to the <strong>Creator Mode</strong> from the home menu to construct 3D geometry directly on your phone or tablet. You can add primitive shapes, adjust vertex coordinates, scale, rotate, and combine components in real time inside the interactive 3D workspace, then export the finished mesh as a standard Wavefront <code>.obj</code> file.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item" data-category="creating">
+                    <button type="button" class="faq-trigger" aria-expanded="false">
+                        <div class="faq-q-wrap">
+                            <span class="faq-cat-badge">Creating .OBJ Models</span>
+                            <span class="faq-question">Where are my newly created and exported .obj files saved on my device?</span>
+                        </div>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>When you tap <strong>Export / Save .OBJ</strong>, the app writes your model directly to your device's local external storage (typically inside your primary storage directory or the app's designated export folder, as displayed in the on-screen save confirmation toast). You can locate the <code>.obj</code> file immediately using Android's built-in <strong>Files</strong> app.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item" data-category="creating">
+                    <button type="button" class="faq-trigger" aria-expanded="false">
+                        <div class="faq-q-wrap">
+                            <span class="faq-cat-badge">Creating .OBJ Models</span>
+                            <span class="faq-question">Can I import generated .obj models into Blender, Unity, or Unreal Engine?</span>
+                        </div>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes! Because <strong>3D Viewer and Creator</strong> exports industry-standard ASCII Wavefront <code>.obj</code> geometry (vertices, normals, and face indices), your exported models are 100% compatible with desktop 3D suites and game engines:</p>
+                        <ul>
+                            <li><strong>Blender:</strong> Go to <em>File &rarr; Import &rarr; Wavefront (.obj)</em>.</li>
+                            <li><strong>Unity:</strong> Drag and drop the <code>.obj</code> file straight into your project's <code>Assets</code> folder.</li>
+                            <li><strong>Unreal Engine:</strong> Click <em>Import</em> in the Content Browser and select your exported <code>.obj</code> mesh.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- File Import & Storage -->
+                <div class="glass-card faq-item" data-category="storage">
+                    <button type="button" class="faq-trigger" aria-expanded="false">
+                        <div class="faq-q-wrap">
+                            <span class="faq-cat-badge">File Import &amp; Storage</span>
+                            <span class="faq-question">Why does the app request Storage permissions (READ_EXTERNAL_STORAGE / WRITE_EXTERNAL_STORAGE)?</span>
+                        </div>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Storage access is used strictly on-device for two core functions:</p>
+                        <ul>
+                            <li><strong>Reading 3D Models &amp; Textures:</strong> Allows the app to browse your local folders and load <code>.obj</code>, <code>.fbx</code>, <code>.glb</code>, <code>.dae</code> files along with linked <code>.mtl</code> and image texture files.</li>
+                            <li><strong>Saving Exported .OBJ Files:</strong> Allows the 3D Creator tool to write your newly built <code>.obj</code> models to your phone's storage so you can keep and share them.</li>
+                        </ul>
+                        <p>Your 3D files are never uploaded to external servers.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item" data-category="storage">
+                    <button type="button" class="faq-trigger" aria-expanded="false">
+                        <div class="faq-q-wrap">
+                            <span class="faq-cat-badge">File Import &amp; Storage</span>
+                            <span class="faq-question">How should I organize external textures and .mtl material files alongside .obj models?</span>
+                        </div>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Wavefront <code>.obj</code> files reference external material definitions (<code>.mtl</code>) and image textures (<code>.png</code>, <code>.jpg</code>) via relative file paths. Always keep the <code>.obj</code>, its matching <code>.mtl</code> file, and all texture images inside the <strong>exact same folder</strong> on your Android device (avoid loading directly from inside an unextracted <code>.zip</code> archive).</p>
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item" data-category="storage">
+                    <button type="button" class="faq-trigger" aria-expanded="false">
+                        <div class="faq-q-wrap">
+                            <span class="faq-cat-badge">File Import &amp; Storage</span>
+                            <span class="faq-question">What is the best way to transfer or share 3D models between PC and Android?</span>
+                        </div>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>For single-file convenience without broken texture links, export your model from Blender or your desktop editor as a binary <code>.glb</code> file and transfer it via USB cable, Google Drive, or local Wi-Fi transfer. If transferring an <code>.obj</code> + <code>.mtl</code> folder, zip the folder on PC, copy it to your phone's <code>Downloads</code> directory, and extract all files into one folder before opening.</p>
+                    </div>
+                </div>
+
+                <!-- Troubleshooting & Performance -->
+                <div class="glass-card faq-item" data-category="troubleshooting">
+                    <button type="button" class="faq-trigger" aria-expanded="false">
+                        <div class="faq-q-wrap">
+                            <span class="faq-cat-badge">Troubleshooting &amp; Performance</span>
+                            <span class="faq-question">A large or high-poly 3D model lags, stutters, or fails to load. How can I fix it?</span>
+                        </div>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Mobile GPUs have tighter memory limits than desktop workstations. If a dense CAD or sculpted mesh causes lag or runs out of memory:</p>
+                        <ul>
+                            <li><strong>Optimize Polygon Count:</strong> Decimate ultra-high-poly meshes (e.g., over 250k+ triangles) in Blender using the <em>Decimate</em> modifier before viewing on mobile.</li>
+                            <li><strong>Prefer Binary <code>.glb</code>:</strong> Convert large ASCII <code>.obj</code> or <code>.dae</code> files to binary <code>.glb</code>, which parses significantly faster and uses less RAM.</li>
+                            <li><strong>Resize Oversized Textures:</strong> Downscale 8K textures to 2K (2048×2048) or 1K (1024×1024) for smooth 60 FPS mobile rendering.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item" data-category="troubleshooting">
+                    <button type="button" class="faq-trigger" aria-expanded="false">
+                        <div class="faq-q-wrap">
+                            <span class="faq-cat-badge">Troubleshooting &amp; Performance</span>
+                            <span class="faq-question">My .obj or .fbx model loads white/gray without textures. Why is that happening?</span>
+                        </div>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Missing textures usually happen for one of three reasons:</p>
+                        <ul>
+                            <li><strong>Hardcoded PC Paths:</strong> Open the <code>.mtl</code> file in a text editor and check lines starting with <code>map_Kd</code>. If it points to a desktop path like <code>C:\Users\Name\Desktop\tex.png</code>, change it to just <code>tex.png</code> and place <code>tex.png</code> in the same folder as the <code>.obj</code>.</li>
+                            <li><strong>Unembedded FBX Media:</strong> When exporting <code>.fbx</code> from Blender, set <em>Path Mode</em> to <strong>Copy</strong> and click the <strong>Embed Textures</strong> icon next to it.</li>
+                            <li><strong>Unsupported Texture Format:</strong> Convert exotic formats like <code>.tga</code> or <code>.dds</code> into standard <code>.png</code> or <code>.jpg</code> files.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item" data-category="troubleshooting">
+                    <button type="button" class="faq-trigger" aria-expanded="false">
+                        <div class="faq-q-wrap">
+                            <span class="faq-cat-badge">Troubleshooting &amp; Performance</span>
+                            <span class="faq-question">What are the minimum Android OS and hardware requirements?</span>
+                        </div>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>3D Viewer and Creator</strong> requires <strong>Android 6.0 (Marshmallow / API Level 23) or higher</strong> and a device supporting OpenGL ES 2.0/3.0 hardware acceleration. For complex animated <code>.fbx</code> or <code>.glb</code> scenes, a device with at least 3 GB of RAM is recommended.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="faq-empty" class="glass-card faq-empty">
+                <h3 style="margin-bottom: 0.4rem;">No matching support articles found</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.1rem;">Try searching with simpler keywords (like <code>OBJ</code>, <code>FBX</code>, <code>texture</code>, or <code>storage</code>) or send a bug report below.</p>
+                <button type="button" class="btn-secondary" onclick="resetFilters()">Reset Search &amp; Filters</button>
+            </div>
+        </section>
+
+        <!-- 5. DIRECT CONTACT & BUG REPORT FORM -->
+        <section id="contact" aria-labelledby="contact-heading">
+            <div class="section-header">
+                <div>
+                    <h2 id="contact-heading" class="section-title">Direct Contact &amp; Bug Report</h2>
+                    <p class="section-desc">Need help with a specific 3D file or want to suggest a feature? Reach developer Ashu Joshi directly.</p>
+                </div>
+            </div>
+
+            <div class="glass-card contact-wrapper">
+                <!-- Developer Info Sidebar -->
+                <div class="contact-sidebar">
+                    <div>
+                        <span class="dev-badge">Independent Developer Support</span>
+                        <h3 style="font-size: 1.4rem; margin-bottom: 0.6rem;">Contact Ashu Joshi</h3>
+                        <p style="font-size: 0.88rem; color: #cbd5e1; line-height: 1.6;">
+                            Have a 3D model that won't render properly, found a bug in the <code>.obj</code> creator, or have an idea for new format support? Send a direct message anytime.
+                        </p>
+
+                        <div class="email-box">
+                            <span class="email-box-label">Developer Support Email</span>
+                            <div class="email-row">
+                                <a href="mailto:ashu4375@gmail.com?subject=3D%20Viewer%20and%20Creator%20Support" id="dev-email" class="email-address">ashu4375@gmail.com</a>
+                                <button type="button" id="copy-email-btn" class="copy-btn" onclick="copyDeveloperEmail()">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                    </svg>
+                                    <span id="copy-email-text">Copy Support Email</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tips-list">
+                        <div class="tip-item">
+                            <span style="color: #06b6d4; font-weight: bold;">&#10003;</span>
+                            <span>Mention the 3D format (<strong>.OBJ, .FBX, .GLB, .DAE</strong>) and approximate polygon count for faster debugging.</span>
+                        </div>
+                        <div class="tip-item">
+                            <span style="color: #06b6d4; font-weight: bold;">&#10003;</span>
+                            <span>App Package: <code>com.ashuObject.viewer</code></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Form Area -->
+                <div class="contact-form-area">
+                    <form id="support-form" class="form-grid">
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="issue-category" class="form-label">Issue Category</label>
+                                <select id="issue-category" name="category" class="form-control" required>
+                                    <option value="Viewing / Animation Issue">Viewing / Animation Issue</option>
+                                    <option value=".OBJ Creation & Export">.OBJ Creation &amp; Export</option>
+                                    <option value="File Format / Texture Bug">File Format / Texture Bug</option>
+                                    <option value="Feature Request">Feature Request</option>
+                                    <option value="General Question">General Question</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="file-format" class="form-label">3D File Format Involved</label>
+                                <select id="file-format" name="format" class="form-control">
+                                    <option value="OBJ">.OBJ (Wavefront)</option>
+                                    <option value="FBX">.FBX (Autodesk)</option>
+                                    <option value="GLB">.GLB (Binary glTF)</option>
+                                    <option value="DAE">.DAE (COLLADA)</option>
+                                    <option value="N/A">N/A (Not format specific)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="device-model" class="form-label">Android Version / Device Model <span style="color: var(--text-muted); font-weight: 400;">(Optional)</span></label>
+                            <input type="text" id="device-model" name="device" class="form-control" placeholder="e.g., Samsung Galaxy S23, Android 14 / Redmi Note 12, Android 13">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="support-message" class="form-label">Message / Bug Details</label>
+                            <textarea id="support-message" name="message" rows="4" class="form-control" required placeholder="Describe what happened, steps to reproduce, or the feature you'd like to see..."></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">
+                                <span>Prepare &amp; Send via Email App</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button>
+                            <a href="mailto:ashu4375@gmail.com?subject=3D%20Viewer%20and%20Creator%20-%20Support" class="btn-secondary">
+                                Direct Mailto Link
+                            </a>
+                        </div>
+                    </form>
+
+                    <!-- Submission Confirmation State -->
+                    <div id="form-success" class="form-success">
+                        <div class="success-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <h3 style="font-size: 1.25rem; margin-bottom: 0.45rem;">Support Report Formatted!</h3>
+                        <p id="confirmation-summary" style="color: var(--text-secondary); font-size: 0.9rem; max-width: 460px; margin: 0 auto 1.25rem;">
+                            Your default email client has been triggered with your formatted report to <strong>ashu4375@gmail.com</strong>. If your email app didn't open automatically, use the fallback button below.
+                        </p>
+                        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;">
+                            <a id="fallback-mailto-btn" href="mailto:ashu4375@gmail.com" class="btn-primary">Open Email Client Again</a>
+                            <button type="button" class="btn-secondary" onclick="resetContactForm()">Write Another Report</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. GOOGLE PLAY COMPLIANCE & PRIVACY SUMMARY -->
+        <section id="compliance" aria-labelledby="compliance-heading">
+            <div class="section-header">
+                <div>
+                    <h2 id="compliance-heading" class="section-title">Google Play Privacy &amp; Data Safety</h2>
+                    <p class="section-desc">Transparent data handling and privacy disclosures for <strong>3D Viewer and Creator</strong>.</p>
+                </div>
+            </div>
+
+            <div class="compliance-grid">
+                <div class="glass-card compliance-card">
+                    <div>
+                        <div class="compliance-head">
+                            <div class="compliance-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg>
+                            </div>
+                            <h3 style="font-size: 1.1rem;">Privacy Policy</h3>
+                        </div>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary);">
+                            All 3D models (<code>.obj</code>, <code>.fbx</code>, <code>.glb</code>, <code>.dae</code>) you view or create remain strictly <strong>locally on your Android device</strong>. We do not operate user accounts or store personal files on external cloud servers.
+                        </p>
+                    </div>
+                    <div class="compliance-footer">
+                        <span style="color: var(--text-muted);">com.ashuObject.viewer</span>
+                        <button type="button" class="link-accent" onclick="openComplianceModal('privacy')">
+                            <span>Read Full Privacy Policy</span>
+                            <span>&rarr;</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass-card compliance-card">
+                    <div>
+                        <div class="compliance-head">
+                            <div class="compliance-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                </svg>
+                            </div>
+                            <h3 style="font-size: 1.1rem;">Data Safety &amp; Ad SDK Disclosure</h3>
+                        </div>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary);">
+                            In accordance with Google Play Data Safety guidelines, the free app may utilize third-party advertising SDKs (such as StartApp / Google AdMob) that access standard Advertising IDs for ad delivery. No personal account deletion is required as no accounts exist.
+                        </p>
+                    </div>
+                    <div class="compliance-footer">
+                        <span style="color: var(--text-muted);">Contact: ashu4375@gmail.com</span>
+                        <button type="button" class="link-accent" onclick="openComplianceModal('datasafety')">
+                            <span>View Data Safety Details</span>
+                            <span>&rarr;</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 7. FOOTER ==================== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-meta">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem;">
+                    <strong style="font-size: 1rem;">3D Viewer and Creator</strong>
+                    <span class="pkg-badge">com.ashuObject.viewer</span>
+                </div>
+                <p style="font-size: 0.84rem; color: var(--text-secondary);">
+                    Developed by <strong>Ashu Joshi</strong> • Support: <a href="mailto:ashu4375@gmail.com" style="color: var(--accent-cyan);">ashu4375@gmail.com</a>
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <a href="https://play.google.com/store/apps/details?id=com.ashuObject.viewer" target="_blank" rel="noopener noreferrer">Google Play Listing</a>
+                <a href="https://play.google.com/store/search?q=pub:Ashu%20Joshi&c=apps" target="_blank" rel="noopener noreferrer" title="More Android Apps by Ashu Joshi">More by Ashu Joshi: MySVG &amp; Rapid_Share</a>
+                <button type="button" onclick="openComplianceModal('privacy')">Privacy Policy</button>
+                <button type="button" onclick="openComplianceModal('datasafety')">Data Safety</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== GOOGLE PLAY COMPLIANCE MODAL ==================== -->
+    <div id="compliance-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div class="modal-tabs">
+                    <button type="button" id="tab-privacy" class="modal-tab active" onclick="switchComplianceTab('privacy')">Privacy Policy</button>
+                    <button type="button" id="tab-datasafety" class="modal-tab" onclick="switchComplianceTab('datasafety')">Google Play Data Safety</button>
+                </div>
+                <button type="button" onclick="closeComplianceModal()" aria-label="Close modal" style="padding: 0.35rem; color: var(--text-secondary);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Privacy Policy Tab Content -->
+            <div id="panel-privacy" class="modal-body">
+                <h3 id="modal-title">Privacy Policy — 3D Viewer and Creator</h3>
+                <p><strong>Developer:</strong> Ashu Joshi • <strong>Package Name:</strong> <code>com.ashuObject.viewer</code></p>
+                <p>This Privacy Policy explains how <strong>3D Viewer and Creator</strong> handles information when you use our Android application on Google Play.</p>
+
+                <h4>1. Local-First 3D File Processing</h4>
+                <p>All 3D models (<code>.obj</code>, <code>.fbx</code>, <code>.glb</code>, <code>.dae</code>), textures, and meshes created or exported within the app are processed and stored <strong>locally on your Android device</strong>. We do not collect, upload, or store your 3D models or personal files on external servers.</p>
+
+                <h4>2. Device Permissions Used</h4>
+                <ul>
+                    <li><strong>Storage Access (<code>READ_EXTERNAL_STORAGE</code> / <code>WRITE_EXTERNAL_STORAGE</code>):</strong> Requested solely to let you browse local 3D files and save exported Wavefront <code>.obj</code> models to your device storage.</li>
+                    <li><strong>Network / Internet Access:</strong> Used to load standard in-app advertisements and verify basic network connectivity.</li>
+                </ul>
+
+                <h4>3. Third-Party Advertising SDKs</h4>
+                <p>To keep <strong>3D Viewer and Creator</strong> free to download and use, the app integrates third-party ad networks (such as <strong>StartApp</strong> and/or <strong>Google AdMob</strong>). These SDKs may collect standard device identifiers (such as the Google Advertising ID), approximate IP-based location, and ad interaction metrics in accordance with their respective privacy policies.</p>
+
+                <h4>4. Contact &amp; Privacy Inquiries</h4>
+                <p>If you have any questions or privacy concerns regarding <strong>3D Viewer and Creator</strong>, please email developer Ashu Joshi at <a href="mailto:ashu4375@gmail.com" style="color: var(--accent-cyan); font-weight: 600;">ashu4375@gmail.com</a>.</p>
+            </div>
+
+            <!-- Google Play Data Safety Tab Content -->
+            <div id="panel-datasafety" class="modal-body hidden">
+                <h3>Google Play Data Safety &amp; User Data Declaration</h3>
+                <p>Summary of data practices for <strong>3D Viewer and Creator</strong> (<code>com.ashuObject.viewer</code>):</p>
+
+                <ul>
+                    <li><strong>No User Accounts Required:</strong> The app does not require registration, login credentials, passwords, or personal profile creation.</li>
+                    <li><strong>No Cloud Storage of User Content:</strong> Your imported 3D assets and created <code>.obj</code> models stay exclusively on your local Android file system.</li>
+                    <li><strong>Advertising &amp; Analytics Identifiers:</strong> Integrated ad providers (StartApp / Google AdMob) may process Device or Other IDs (Android Advertising ID) and basic app diagnostics to serve ads and prevent fraud.</li>
+                    <li><strong>Data Deletion / Opt-Out:</strong> Because no personal user account data is stored on developer servers, there is no server-side account to delete. You can reset or opt out of personalized ads at any time via your Android device's <em>Settings &rarr; Google &rarr; Ads</em>, and remove local app data by uninstalling the app or clearing app storage.</li>
+                </ul>
+
+                <p>For any data safety questions, contact <a href="mailto:ashu4375@gmail.com" style="color: var(--accent-cyan); font-weight: 600;">ashu4375@gmail.com</a>.</p>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="closeComplianceModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        // 1. Dark / Light Theme Toggle (Dark-mode-first)
+        const htmlEl = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const iconSun = document.getElementById('icon-sun');
+        const iconMoon = document.getElementById('icon-moon');
+
+        function applyTheme(mode) {
+            if (mode === 'light') {
+                htmlEl.classList.remove('dark');
+                htmlEl.classList.add('light');
+                iconSun.classList.add('hidden');
+                iconMoon.classList.remove('hidden');
+            } else {
+                htmlEl.classList.remove('light');
+                htmlEl.classList.add('dark');
+                iconMoon.classList.add('hidden');
+                iconSun.classList.remove('hidden');
+            }
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            const nextTheme = htmlEl.classList.contains('dark') ? 'light' : 'dark';
+            applyTheme(nextTheme);
+            try {
+                localStorage.setItem('3dviewer_support_theme', nextTheme);
+            } catch (e) {}
+        });
+
+        try {
+            const savedTheme = localStorage.getItem('3dviewer_support_theme');
+            if (savedTheme === 'light') applyTheme('light');
+        } catch (e) {}
+
+        // 2. Mobile Drawer Navigation
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileDrawer.classList.toggle('open');
+        });
+
+        function closeMobileMenu() {
+            mobileDrawer.classList.remove('open');
+        }
+
+        // 3. Expandable FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const trigger = item.querySelector('.faq-trigger');
+            trigger.addEventListener('click', () => {
+                const isOpen = item.classList.contains('open');
+                item.classList.toggle('open', !isOpen);
+                trigger.setAttribute('aria-expanded', String(!isOpen));
+            });
+        });
+
+        // 4. Real-Time FAQ Search & Topic Filtering
+        const searchInput = document.getElementById('faq-search');
+        const clearSearchBtn = document.getElementById('clear-search');
+        const faqCounter = document.getElementById('faq-counter');
+        const faqEmpty = document.getElementById('faq-empty');
+        const topicPills = document.querySelectorAll('.topic-pill');
+
+        let currentTopic = 'all';
+
+        function updateFaqResults() {
+            const query = searchInput.value.toLowerCase().trim();
+            clearSearchBtn.classList.toggle('visible', query.length > 0);
+
+            let visibleCount = 0;
+
+            faqItems.forEach(item => {
+                const category = item.getAttribute('data-category');
+                const contentText = item.textContent.toLowerCase();
+                const matchesTopic = currentTopic === 'all' || category === currentTopic;
+                const matchesQuery = query === '' || contentText.includes(query);
+
+                if (matchesTopic && matchesQuery) {
+                    item.classList.remove('hidden');
+                    visibleCount++;
+                    if (query.length >= 2) {
+                        item.classList.add('open');
+                        item.querySelector('.faq-trigger').setAttribute('aria-expanded', 'true');
+                    }
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+
+            faqCounter.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'article' : 'articles'}`;
+            faqEmpty.classList.toggle('visible', visibleCount === 0);
+        }
+
+        searchInput.addEventListener('input', updateFaqResults);
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            updateFaqResults();
+            searchInput.focus();
+        });
+
+        function filterTopic(topic) {
+            currentTopic = topic;
+            topicPills.forEach(pill => {
+                pill.classList.toggle('active', pill.getAttribute('data-topic') === topic);
+            });
+            updateFaqResults();
+            document.getElementById('faq').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetFilters() {
+            searchInput.value = '';
+            filterTopic('all');
+        }
+
+        // 5. One-Click Copy Support Email (iFrame & Static-Host Safe)
+        function copyDeveloperEmail() {
+            const email = 'ashu4375@gmail.com';
+            const label = document.getElementById('copy-email-text');
+
+            const helper = document.createElement('textarea');
+            helper.value = email;
+            helper.style.position = 'fixed';
+            helper.style.opacity = '0';
+            document.body.appendChild(helper);
+            helper.select();
+
+            try {
+                document.execCommand('copy');
+                label.textContent = 'Copied!';
+                setTimeout(() => {
+                    label.textContent = 'Copy Support Email';
+                }, 2200);
+            } catch (err) {
+                label.textContent = 'ashu4375@gmail.com';
+            }
+
+            document.body.removeChild(helper);
+        }
+
+        // 6. Contact & Bug Report Form Handler with Mailto Trigger
+        const supportForm = document.getElementById('support-form');
+        const formSuccess = document.getElementById('form-success');
+        const fallbackMailtoBtn = document.getElementById('fallback-mailto-btn');
+
+        supportForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const category = document.getElementById('issue-category').value;
+            const format = document.getElementById('file-format').value;
+            const device = document.getElementById('device-model').value.trim() || 'Not specified';
+            const message = document.getElementById('support-message').value.trim();
+
+            const subject = encodeURIComponent(`[3D Viewer and Creator] ${category} (${format})`);
+            const body = encodeURIComponent(
+                `App: 3D Viewer and Creator (com.ashuObject.viewer)\n` +
+                `Issue Category: ${category}\n` +
+                `3D File Format: ${format}\n` +
+                `Android / Device: ${device}\n\n` +
+                `Details:\n${message}`
+            );
+
+            const mailtoUrl = `mailto:ashu4375@gmail.com?subject=${subject}&body=${body}`;
+            fallbackMailtoBtn.setAttribute('href', mailtoUrl);
+
+            supportForm.classList.add('hidden');
+            formSuccess.classList.add('visible');
+
+            // Trigger user's mail client
+            window.location.href = mailtoUrl;
+        });
+
+        function resetContactForm() {
+            supportForm.reset();
+            formSuccess.classList.remove('visible');
+            supportForm.classList.remove('hidden');
+        }
+
+        // 7. Google Play Compliance Modal Controls
+        const complianceModal = document.getElementById('compliance-modal');
+        const tabPrivacy = document.getElementById('tab-privacy');
+        const tabDataSafety = document.getElementById('tab-datasafety');
+        const panelPrivacy = document.getElementById('panel-privacy');
+        const panelDataSafety = document.getElementById('panel-datasafety');
+
+        function openComplianceModal(tabName) {
+            switchComplianceTab(tabName);
+            complianceModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeComplianceModal() {
+            complianceModal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function switchComplianceTab(tabName) {
+            const isPrivacy = tabName === 'privacy';
+            tabPrivacy.classList.toggle('active', isPrivacy);
+            tabDataSafety.classList.toggle('active', !isPrivacy);
+            panelPrivacy.classList.toggle('hidden', !isPrivacy);
+            panelDataSafety.classList.toggle('hidden', isPrivacy);
+        }
+
+        complianceModal.addEventListener('click', (e) => {
+            if (e.target === complianceModal) {
+                closeComplianceModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && complianceModal.classList.contains('open')) {
+                closeComplianceModal();
+            }
+        });
+    </script>
+</body>
+</html>
